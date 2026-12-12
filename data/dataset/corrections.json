@@ -1,0 +1,29 @@
+{
+  "rules_file": "D:\\wifi-har\\ml\\dataset_rules.json",
+  "subject_corrections": {
+    "20260924T225318Z_b2cf802f": {
+      "from": "P01",
+      "to": "P03",
+      "why": "Recorded by P03; the Studio subject field still said P01."
+    },
+    "20260924T225404Z_0d4bef70": {
+      "from": "P01",
+      "to": "P03",
+      "why": "Recorded by P03; the Studio subject field still said P01."
+    },
+    "20260924T225719Z_bcbbc100": {
+      "from": "P01",
+      "to": "P03",
+      "why": "Recorded by P03; the Studio subject field still said P01."
+    }
+  },
+  "dropped_by_rules": [
+    "20260924T200919Z_221e0ad7",
+    "20260924T201217Z_086e48e2",
+    "20260924T201727Z_9ff20157",
+    "20260924T211658Z_0dd9e0a3",
+    "20260924T211844Z_d4c333aa",
+    "20260924T211918Z_08eb696a",
+    "20260924T220904Z_6604f4a0"
+  ]
+}

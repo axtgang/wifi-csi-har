@@ -1,0 +1,74 @@
+{
+  "source_file": "C:\\Users\\abhis\\Downloads\\dataset_real.npz",
+  "source_sha256": "5ffae066b3c2a3beb0ebe2bafbdcd2c58fd2d9dec6923504808aeb64e1db1dd7",
+  "trials": 14,
+  "counts": {
+    "empty": 4,
+    "sitting_down": 5,
+    "walking": 5
+  },
+  "signals_shape": [
+    14,
+    936,
+    3
+  ],
+  "images_shape": [
+    14,
+    224,
+    224
+  ],
+  "valid_lengths": [
+    885,
+    832,
+    935,
+    935,
+    935,
+    934,
+    883,
+    832,
+    936,
+    853,
+    936,
+    934,
+    935,
+    833
+  ],
+  "provenance": "real",
+  "synthetic_flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "subjects": [
+    "P01"
+  ],
+  "environments": [
+    "room_a"
+  ],
+  "sessions": [
+    "20260924_room_a"
+  ],
+  "finite_signals": true,
+  "zero_padding_verified": true,
+  "unique_trial_ids": 14,
+  "unique_image_hashes": 14,
+  "raw_and_quality_included_in_export": false,
+  "limitations": [
+    "Labels are operator annotations, not predictions.",
+    "One subject and one environment/session.",
+    "14 exported trials: fifth empty-room trial missing.",
+    "Original raw CSI and quality/processing metadata must be backed up from the Pi.",
+    "Spectrogram differences alone do not establish recognition accuracy."
+  ]
+}

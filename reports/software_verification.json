@@ -1,0 +1,41 @@
+{
+  "python_39_syntax": true,
+  "demo_export": {
+    "images": [
+      5,
+      224,
+      224
+    ],
+    "signals": [
+      5,
+      900,
+      3
+    ],
+    "labels": [
+      5
+    ],
+    "subjects": [
+      5
+    ]
+  },
+  "demo_kept_counts": {
+    "empty": 1,
+    "picking_up": 1,
+    "sitting_down": 1,
+    "falling": 1,
+    "walking": 1
+  },
+  "browser_workflow_trial_discarded": true,
+  "udp_loopback_fixture": {
+    "accepted": 1,
+    "rejected": 1,
+    "rssi": -52
+  },
+  "wall_paced_replay": {
+    "packets": 900,
+    "original_timestamps_preserved": true,
+    "synthetic_origin_preserved": true,
+    "kept_and_exported": true
+  },
+  "physical_radio_validation": false
+}

@@ -1,0 +1,110 @@
+{
+  "classes": [
+    "empty",
+    "walking",
+    "sitting_down",
+    "falling"
+  ],
+  "people": [
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "n_trials": 172,
+  "epochs": 20,
+  "seeds": 2,
+  "model": "ResNet-18, ImageNet-pretrained, all layers fine-tuned",
+  "input": "224x224 spectrogram (fixed -50..-20 dB), jet colour map",
+  "device": "cpu",
+  "leave_one_person_out": {
+    "folds": [
+      {
+        "test_person": "P01",
+        "n_test": 44,
+        "acc_per_seed": [
+          0.636,
+          0.727
+        ],
+        "acc_mean": 0.682,
+        "acc_std": 0.045
+      },
+      {
+        "test_person": "P02",
+        "n_test": 41,
+        "acc_per_seed": [
+          0.537,
+          0.829
+        ],
+        "acc_mean": 0.683,
+        "acc_std": 0.146
+      },
+      {
+        "test_person": "P03",
+        "n_test": 48,
+        "acc_per_seed": [
+          0.562,
+          0.75
+        ],
+        "acc_mean": 0.656,
+        "acc_std": 0.094
+      },
+      {
+        "test_person": "P04",
+        "n_test": 39,
+        "acc_per_seed": [
+          0.718,
+          0.872
+        ],
+        "acc_mean": 0.795,
+        "acc_std": 0.077
+      }
+    ],
+    "accuracy_single_model_mean": 0.7,
+    "accuracy_single_model_std": 0.09,
+    "accuracy_seed_ensemble": 0.709,
+    "macro_f1_seed_ensemble": 0.694,
+    "per_class_recall": {
+      "empty": 0.974,
+      "walking": 1.0,
+      "sitting_down": 0.476,
+      "falling": 0.372
+    },
+    "confusion_rows_true_cols_pred": [
+      [
+        38,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        48,
+        0,
+        0
+      ],
+      [
+        0,
+        19,
+        20,
+        3
+      ],
+      [
+        0,
+        15,
+        12,
+        16
+      ]
+    ]
+  },
+  "random_split_reference": {
+    "accuracy": 0.767,
+    "macro_f1": 0.762,
+    "note": "Optimistic: the same people (and session) appear in train and test."
+  },
+  "minutes": 36.7,
+  "baselines": {
+    "majority_class": 0.279,
+    "chance": 0.25
+  }
+}

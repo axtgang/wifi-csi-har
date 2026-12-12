@@ -1,0 +1,34 @@
+{
+  "source_file": "hotspot-20260924-140621.pcap",
+  "sha256": "d732826033d7c7fadb270b5757c457446fbfd452e930684659d6ccd594ccdaa3",
+  "decoded_packets": 2296,
+  "source_mac": [
+    "66:77:2b:d4:56:a1"
+  ],
+  "channel": 12,
+  "bandwidth_mhz": 20,
+  "complex_csi_shape": [
+    2296,
+    64
+  ],
+  "duration_s": 19.65255880355835,
+  "mean_rate_hz": 116.77868632477826,
+  "max_gap_s": 0.592339038848877,
+  "gaps_over_250ms": 2,
+  "frame_control_counts": {
+    "0x94": 615,
+    "0x88": 1664,
+    "0x84": 15,
+    "0xe0": 2
+  },
+  "synthetic": false,
+  "activity": "unlabelled_hardware_pilot",
+  "phy_mode_per_packet": "not encoded in this CSI header; not confirmed",
+  "processing_status": "not accepted as a continuous trial",
+  "processing_rejection": "Capture gap of 0.592s exceeds 0.250s. Raw data is retained; repeat this trial rather than interpolate an outage.",
+  "qos_only": {
+    "count": 1664,
+    "max_gap_s": 3.8292179107666016,
+    "mean_rate_hz": 86.57484049575508
+  }
+}

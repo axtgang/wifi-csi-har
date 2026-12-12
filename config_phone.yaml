@@ -1,0 +1,35 @@
+# Temporary phone-transmitter profile; original ESP32 config.yaml is preserved.
+hardware:
+  channel: 11
+  tx_mac: "0e:e4:ff:11:3e:8a"
+  packet_rate_hz: 100
+  transmitter: "Realme phone hotspot; laptop forced to 802.11g"
+  traffic: "Pi Ethernet -> laptop ICS -> phone; ICMP replies generate Wi-Fi frames"
+  limitation: "Variable PHY rate and incidental phone traffic; not equivalent to fixed-rate ESP32 probes"
+capture:
+  backend: tcpdump
+  interface: wlan0
+  udp_port: 5500
+  udp_bind: "0.0.0.0"
+  stale_after_s: 2.0
+trial:
+  countdown_s: 5
+  pre_still_s: 2
+  activity_s: 5
+  post_still_s: 2
+processing:
+  sample_rate_hz: 100
+  hampel_window: 11
+  hampel_sigma: 3.0
+  bandpass_hz: [0.3, 30.0]
+  filter_order: 4
+  pca_components: 3
+  max_gap_s: 0.25
+  stft_window_s: 1.28
+  stft_hop_s: 0.05
+  db_floor: -50
+  db_ceiling: -20
+  gain_normalization: per_packet
+  image_colormap: jet
+storage:
+  data_dir: data_phone

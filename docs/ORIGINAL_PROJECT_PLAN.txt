@@ -1,0 +1,98 @@
+PROJECT TITLE
+Device-Free Human Activity Recognition (HAR) using Wi-Fi Channel State Information (CSI) with ESP32 and Raspberry Pi
+
+PROJECT DESCRIPTION
+This project builds a low-cost, privacy-preserving system that recognises human activities (walking, falling, sitting down, picking up an object, and an empty room) without cameras or wearable sensors, using only Wi-Fi signals. When a person moves inside a room, the Wi-Fi signal travelling from a transmitter to a receiver is reflected by the body, and the Channel State Information (CSI), which is the amplitude of the signal on each OFDM subcarrier, changes over time in a pattern characteristic of each activity (the micro-Doppler effect). The project is based on the Wi-Sense paper (Muaaz et al., Annals of Telecommunications, 2022), which used expensive Intel 5300 network cards on laptops; our system reproduces the idea with low-cost hardware. An ESP32 microcontroller acts as the transmitter and sends 100 Wi-Fi (ESP-NOW) packets per second on a fixed 2.4 GHz channel. A Raspberry Pi 4 acts as the receiver: its built-in Wi-Fi chip, running the open-source Nexmon CSI firmware patch, measures the CSI of every packet from the ESP32 (64 subcarriers, 52 usable). A custom web application running on the Raspberry Pi (the "CSI Recording Studio") shows whether the ESP32 is connected and transmitting (packet rate, RSSI, live signal), lets the operator fill in label slots (subject, environment, activity, note), and records each trial with a single Record button using a guided sequence (countdown, stand still, activity, stand still). Immediately after each trial the CSI is processed and the resulting spectrogram is displayed so the operator can keep, relabel or discard the trial. The processing pipeline resamples the CSI to a uniform 100 Hz, removes outliers with a Hampel filter, keeps only motion-related changes with a Butterworth band-pass filter (0.3-30 Hz), reduces the 52 subcarriers to the most informative components with Principal Component Analysis (PCA), and converts each trial into a 224x224 Gaussian-window spectrogram image. The labelled spectrogram images and processed signal arrays form our own dataset, which will be used to train a Convolutional Neural Network (CNN) to classify the activities. In the final system the trained model will run in real time on the Raspberry Pi and raise an alert when a fall is detected, making it suitable for elderly monitoring and assisted living. Because both the ESP32 and the Raspberry Pi Wi-Fi chip have a single antenna, the CSI-ratio phase-cleaning method used in Wi-Sense (which needs two receive antennas) is not possible on this hardware, so the system uses CSI amplitude, the standard approach for low-cost Wi-Fi sensing.
+
+HARDWARE REQUIRED
+1. ESP32 development board (ESP32-WROOM-32 / ESP32-S3) x 1 - Wi-Fi transmitter, 100 packets/s on a fixed 2.4 GHz channel
+2. Raspberry Pi 4 Model B (4 GB) - CSI receiver (built-in Wi-Fi with Nexmon CSI), data recording, processing and hosting the web app
+3. microSD card (16 GB or more) and Raspberry Pi power supply
+4. Ethernet cable - internet/network for the Pi (its Wi-Fi is used for CSI capture)
+5. USB power source for the ESP32 (phone charger or power bank)
+6. Laptop or phone - opens the Recording Studio web page, ESP32 programming, model training, report work
+7. Activity setup - chair, mattress (for falls), small object (for pick-up), tape to mark fixed positions of TX, RX and activity spots
+
+SOFTWARE REQUIRED
+1. Arduino IDE with the ESP32 board package (Arduino-ESP32 core 3.x) - ESP32 transmitter firmware (csi_tx.ino)
+2. Raspberry Pi OS (Legacy) Buster Lite, kernel 5.10.92 - required for Nexmon
+3. Nexmon CSI (nexmonster pre-built firmware for Pi 4), nexutil, makecsiparams and tcpdump - CSI extraction on the Pi
+4. Python 3 with NumPy, SciPy, Matplotlib, Pillow and PyYAML - signal processing, spectrograms, configuration
+5. Custom software developed:
+   - app.py + web UI (CSI Recording Studio): connection status, label slots, one-button recording, live signal, instant spectrogram review, keep/relabel/discard, dataset counts
+   - record.py: terminal-based recorder (alternative to the web app)
+   - process.py: signal processing and dataset generation
+   - inspect_dataset.py: dataset statistics and figures
+   - config.yaml: all settings in one place
+   - nexmon_setup.sh: configures CSI capture for the chosen channel and ESP32 MAC
+6. For 100%: TensorFlow/Keras (CNN training), scikit-learn (baseline models), TensorFlow Lite (real-time inference on the Pi)
+
+BLOCK DIAGRAM
+
++-------------------+     Wi-Fi packets, 100/s      +---------------------------+
+|  ESP32            |  ~~~~~~~~~~~~~~~~~~~~~~~~~~>  |  Raspberry Pi 4           |
+|  Transmitter      |   (reflected by the moving    |  Built-in Wi-Fi +         |
+|  (csi_tx.ino)     |    person in the room)        |  Nexmon CSI (Receiver)    |
++-------------------+                               +---------------------------+
+                                                                 |
+                                            CSI packets (UDP port 5500, tcpdump)
+                                                                 v
+ ===================== 30% COMPLETION (THIS REVIEW) =====================
+ |                                                                      |
+ |  +----------------------------------------------------------------+  |
+ |  | CSI RECORDING STUDIO (web app on Pi, opened from laptop/phone) |  |
+ |  | ESP32 connection status + live signal -> label slots (subject, |  |
+ |  | environment, activity) -> RECORD button -> guided trial ->     |  |
+ |  | raw CSI files + manifest + packet-loss check                   |  |
+ |  +----------------------------------------------------------------+  |
+ |                                   |                                  |
+ |                                   v                                  |
+ |  +----------------------------------------------------------------+  |
+ |  | PRE-PROCESSING                                                 |  |
+ |  | parse CSI -> 52 subcarrier amplitudes -> resample to 100 Hz -> |  |
+ |  | Hampel outlier filter -> Butterworth band-pass (0.3-30 Hz) ->  |  |
+ |  | PCA (top 3 components)                                         |  |
+ |  +----------------------------------------------------------------+  |
+ |                                   |                                  |
+ |                                   v                                  |
+ |  +----------------------------------------------------------------+  |
+ |  | FEATURE EXTRACTION + DATASET                                   |  |
+ |  | Gaussian-window spectrogram -> 224x224 image shown instantly   |  |
+ |  | -> keep / relabel / discard -> images per activity folder +    |  |
+ |  | dataset.npz (signals, labels, subjects)                        |  |
+ |  +----------------------------------------------------------------+  |
+ |                                                                      |
+ ========================================================================
+                                     |
+                                     v
+ +----------------------------------------------------------------------+
+ | CLASSIFICATION (100%)                                                |
+ | CNN trained on spectrogram images + baseline SVM / Random Forest,    |
+ | leave-one-subject-out evaluation                                     |
+ +----------------------------------------------------------------------+
+                                     |
+                                     v
+ +----------------------------------------------------------------------+
+ | REAL-TIME DEPLOYMENT (100%)                                          |
+ | live CSI -> sliding window -> TFLite model on Raspberry Pi ->        |
+ | detected activity shown on the web app + FALL ALERT (notification)   |
+ +----------------------------------------------------------------------+
+
+WORK TO BE COMPLETED FOR 30% REVIEW
+1. Literature study of Wi-Fi CSI based HAR with Wi-Sense as the base paper, and comparison with vision-based and wearable-based HAR.
+2. Hardware selection and system design: ESP32 as transmitter, Raspberry Pi 4 with Nexmon CSI as receiver, block diagram, sensor placement (TX and RX 3-4 m apart at 0.8-1 m height, fixed activity positions).
+3. ESP32 transmitter firmware: 100 packets per second on a fixed 2.4 GHz channel.
+4. Raspberry Pi setup: Raspberry Pi OS with kernel 5.10.92, Nexmon CSI installation, and CSI capture filtered to the ESP32's MAC address.
+5. CSI Recording Studio web application: ESP32 connection status, live signal, label slots, one-button guided recording, instant spectrogram review, keep/relabel/discard, repeat mode, dataset counts.
+6. Signal-processing pipeline: resampling, Hampel filtering, band-pass filtering, PCA and spectrogram generation.
+7. Dataset creation: labelled spectrogram images for the CNN and NumPy arrays for ML models.
+8. Initial data collection for a few volunteers and all activities, with example raw-signal, filtered-signal and spectrogram figures showing that different activities produce visibly different patterns.
+
+WORK TO BE COMPLETED FOR 100%
+1. Full dataset collection: about 8-10 volunteers, 5 activities, 10+ trials each, in at least two room layouts.
+2. CNN model similar to Wi-Sense (3 convolution layers, max-pooling, dropout, dense layers, softmax) trained on the spectrogram images, plus classical ML baselines (SVM, Random Forest) on statistical features.
+3. Evaluation with accuracy, precision, recall, F1-score and confusion matrix, using leave-one-subject-out testing to measure performance on unseen people.
+4. Real-time recognition on the Raspberry Pi using a sliding window and a TensorFlow Lite model, with the detected activity shown live in the web app.
+5. Fall-detection alert (mobile notification or dashboard) to demonstrate the elderly-care use case.
+6. Possible extensions: multiple receivers for better coverage, and a dual-antenna Intel AX210 receiver to implement the CSI-ratio method from Wi-Sense.
+7. Final report, results analysis, comparison with the base paper, and live demonstration.

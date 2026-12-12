@@ -1,0 +1,24 @@
+{
+  "mode": "demo",
+  "trials_total": 6,
+  "trials_kept": 5,
+  "counts": {
+    "empty": 1,
+    "picking_up": 1,
+    "sitting_down": 1,
+    "falling": 1,
+    "walking": 1
+  },
+  "subjects": [
+    "DEMO01"
+  ],
+  "environments": [
+    "synthetic"
+  ],
+  "status_counts": {
+    "discarded": 1,
+    "kept": 5
+  },
+  "classification_accuracy": null,
+  "live_hardware_validated": false
+}

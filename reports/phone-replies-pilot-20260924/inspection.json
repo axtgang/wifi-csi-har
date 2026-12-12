@@ -1,0 +1,20 @@
+{
+  "packets": 33,
+  "macs": {
+    "66:77:2b:d4:56:a1": 33
+  },
+  "frames": {
+    "0x88": 9,
+    "0x94": 24
+  },
+  "channels": {
+    "13": 33
+  },
+  "max_gap_s": 2.544463872909546,
+  "duration_s": 17.96719002723694,
+  "rssi_range": [
+    -42,
+    -34
+  ],
+  "accepted_for_activity_dataset": false
+}

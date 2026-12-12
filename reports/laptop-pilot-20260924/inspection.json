@@ -1,0 +1,16 @@
+{
+  "file": "laptop-all-20260924-143744.pcap",
+  "sha256": "35fad75bf88f7670f9fa3cc013bc8c89b72e1befc2c23baceca9fcc030c55d1d",
+  "decoded_packets": 108,
+  "duration_between_first_last_s": 18.99775195121765,
+  "max_gap_s": 0.9838259220123291,
+  "frame_control_counts": {
+    "0x94": 107,
+    "0x88": 1
+  },
+  "source_mac": "50:c2:e8:1c:1d:89",
+  "channel": 13,
+  "synthetic": false,
+  "accepted_for_activity_dataset": false,
+  "conclusion": "107 Block Ack control frames and 1 QoS data frame. Insufficient continuous data-frame CSI; no inference about motion or class separation. Cause of missing data frames is not established."
+}

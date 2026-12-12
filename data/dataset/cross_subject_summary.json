@@ -1,0 +1,179 @@
+{
+  "counts": {
+    "P01": {
+      "empty": 10,
+      "walking": 13,
+      "sitting_down": 10,
+      "falling": 11
+    },
+    "P02": {
+      "empty": 10,
+      "walking": 9,
+      "sitting_down": 11,
+      "falling": 11
+    },
+    "P03": {
+      "empty": 10,
+      "walking": 16,
+      "sitting_down": 11,
+      "falling": 11
+    },
+    "P04": {
+      "empty": 9,
+      "walking": 10,
+      "sitting_down": 10,
+      "falling": 10
+    }
+  },
+  "dropped_by_rules": [
+    "20260924T200919Z_221e0ad7",
+    "20260924T201217Z_086e48e2",
+    "20260924T201727Z_9ff20157",
+    "20260924T211658Z_0dd9e0a3",
+    "20260924T211844Z_d4c333aa",
+    "20260924T211918Z_08eb696a",
+    "20260924T220904Z_6604f4a0"
+  ],
+  "subject_corrections": {
+    "20260924T225318Z_b2cf802f": {
+      "from": "P01",
+      "to": "P03",
+      "why": "Recorded by P03; the Studio subject field still said P01."
+    },
+    "20260924T225404Z_0d4bef70": {
+      "from": "P01",
+      "to": "P03",
+      "why": "Recorded by P03; the Studio subject field still said P01."
+    },
+    "20260924T225719Z_bcbbc100": {
+      "from": "P01",
+      "to": "P03",
+      "why": "Recorded by P03; the Studio subject field still said P01."
+    }
+  },
+  "rules_file": "D:\\wifi-har\\ml\\dataset_rules.json",
+  "spectrogram_image": {
+    "empty": {
+      "same_person": 0.42,
+      "different_people": 0.267,
+      "other_activities": 0.161
+    },
+    "walking": {
+      "same_person": 0.715,
+      "different_people": 0.639,
+      "other_activities": 0.361
+    },
+    "sitting_down": {
+      "same_person": 0.624,
+      "different_people": 0.582,
+      "other_activities": 0.382
+    },
+    "falling": {
+      "same_person": 0.555,
+      "different_people": 0.51,
+      "other_activities": 0.403
+    },
+    "cross_person_nn_accuracy": 0.698,
+    "cross_person_nn_per_subject": {
+      "P01": 0.705,
+      "P02": 0.488,
+      "P03": 0.771,
+      "P04": 0.821
+    },
+    "cross_person_nn_per_activity": {
+      "empty": 0.795,
+      "walking": 0.875,
+      "sitting_down": 0.738,
+      "falling": 0.372
+    },
+    "cross_person_confusion": {
+      "empty": {
+        "empty": 31,
+        "walking": 0,
+        "sitting_down": 0,
+        "falling": 8
+      },
+      "walking": {
+        "empty": 0,
+        "walking": 42,
+        "sitting_down": 5,
+        "falling": 1
+      },
+      "sitting_down": {
+        "empty": 0,
+        "walking": 4,
+        "sitting_down": 31,
+        "falling": 7
+      },
+      "falling": {
+        "empty": 0,
+        "walking": 9,
+        "sitting_down": 18,
+        "falling": 16
+      }
+    },
+    "any_trial_nn_accuracy": 0.837
+  },
+  "motion_envelope_best_shift_1s": {
+    "empty": {
+      "same_person": 0.424,
+      "different_people": 0.391,
+      "other_activities": 0.1
+    },
+    "walking": {
+      "same_person": 0.791,
+      "different_people": 0.738,
+      "other_activities": 0.387
+    },
+    "sitting_down": {
+      "same_person": 0.711,
+      "different_people": 0.701,
+      "other_activities": 0.432
+    },
+    "falling": {
+      "same_person": 0.576,
+      "different_people": 0.523,
+      "other_activities": 0.426
+    },
+    "cross_person_nn_accuracy": 0.558,
+    "cross_person_nn_per_subject": {
+      "P01": 0.568,
+      "P02": 0.537,
+      "P03": 0.604,
+      "P04": 0.513
+    },
+    "cross_person_nn_per_activity": {
+      "empty": 0.718,
+      "walking": 0.646,
+      "sitting_down": 0.548,
+      "falling": 0.326
+    },
+    "cross_person_confusion": {
+      "empty": {
+        "empty": 28,
+        "walking": 2,
+        "sitting_down": 2,
+        "falling": 7
+      },
+      "walking": {
+        "empty": 0,
+        "walking": 31,
+        "sitting_down": 10,
+        "falling": 7
+      },
+      "sitting_down": {
+        "empty": 0,
+        "walking": 7,
+        "sitting_down": 23,
+        "falling": 12
+      },
+      "falling": {
+        "empty": 1,
+        "walking": 7,
+        "sitting_down": 21,
+        "falling": 14
+      }
+    },
+    "any_trial_nn_accuracy": 0.64
+  }
+}

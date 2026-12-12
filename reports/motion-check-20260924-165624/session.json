@@ -1,0 +1,64 @@
+{
+  "synthetic": false,
+  "purpose": "unreviewed_motion_sensitivity_pilot",
+  "phone_mac": "66:77:2b:d4:56:a1",
+  "channel": 11,
+  "chanspec_reported": "chanspec: 0x100b, 11",
+  "route": "10.201.240.154 via 192.168.137.1 dev eth0 src 192.168.137.235 uid 0 \n    cache",
+  "traffic": [
+    "ping",
+    "-I",
+    "eth0",
+    "-i",
+    "0.01",
+    "-s",
+    "1000",
+    "-c",
+    "8500",
+    "-w",
+    "85",
+    "-q",
+    "10.201.240.154"
+  ],
+  "phases": [
+    {
+      "name": "baseline_still",
+      "start_unix_s": 1790265403.6491845,
+      "planned_duration_s": 20,
+      "end_unix_s": 1790265423.6493847
+    },
+    {
+      "name": "transition_to_walk",
+      "start_unix_s": 1790265423.6494577,
+      "planned_duration_s": 5,
+      "end_unix_s": 1790265428.6497135
+    },
+    {
+      "name": "walking",
+      "start_unix_s": 1790265428.6497636,
+      "planned_duration_s": 20,
+      "end_unix_s": 1790265448.6500006
+    },
+    {
+      "name": "transition_to_still",
+      "start_unix_s": 1790265448.6500678,
+      "planned_duration_s": 5,
+      "end_unix_s": 1790265453.6503077
+    },
+    {
+      "name": "recovery_still",
+      "start_unix_s": 1790265453.6503456,
+      "planned_duration_s": 20,
+      "end_unix_s": 1790265473.6504812
+    }
+  ],
+  "status": "recorded_pending_quality_review",
+  "label_note": "Times are terminal cues; human compliance and reaction delay are unverified.",
+  "radio_note": "Keep Windows Wi-Fi in confirmed 802.11g mode; individual CSI PHY rates are not recorded.",
+  "preflight": {
+    "data_frames": 786,
+    "max_gap_s": 0.0445711612701416
+  },
+  "capture_returncode": 0,
+  "traffic_returncode": 1
+}

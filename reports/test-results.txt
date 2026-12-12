@@ -1,0 +1,48 @@
+test_http_validated_errors_and_cross_origin_rejection (test_integration.HttpIntegrationTests.test_http_validated_errors_and_cross_origin_rejection) ... 127.0.0.1 - - [24/Sep/2026 01:11:37] "POST /api/record HTTP/1.1" 400 -
+127.0.0.1 - - [24/Sep/2026 01:11:37] "POST /api/export HTTP/1.1" 400 -
+127.0.0.1 - - [24/Sep/2026 01:11:37] "POST /api/cancel HTTP/1.1" 403 -
+127.0.0.1 - - [24/Sep/2026 01:11:37] "POST /api/cancel HTTP/1.1" 415 -
+ok
+test_status_assets_and_missing_export_paths (test_integration.HttpIntegrationTests.test_status_assets_and_missing_export_paths) ... ok
+test_endianness_and_microsecond_nanosecond_timestamps (test_integration.PcapTests.test_endianness_and_microsecond_nanosecond_timestamps) ... ok
+test_ethernet_vlan_raw_ipv4_and_linux_cooked (test_integration.PcapTests.test_ethernet_vlan_raw_ipv4_and_linux_cooked) ... ok
+test_live_placeholder_mac_is_rejected_before_starting_capture (test_integration.PcapTests.test_live_placeholder_mac_is_rejected_before_starting_capture) ... ok
+test_truncated_files_and_pcapng_are_rejected (test_integration.PcapTests.test_truncated_files_and_pcapng_are_rejected) ... ok
+test_wrong_port_fragments_and_truncated_ip_are_not_decoded (test_integration.PcapTests.test_wrong_port_fragments_and_truncated_ip_are_not_decoded) ... ok
+test_cancelled_trial_preserves_partial_complex_raw_data (test_integration.ServiceIntegrationTests.test_cancelled_trial_preserves_partial_complex_raw_data) ... ok
+test_guided_trial_numeric_processing_review_and_export (test_integration.ServiceIntegrationTests.test_guided_trial_numeric_processing_review_and_export) ... C:\Users\abhis\Documents\Codex\2026-09-20\i-want-to-build-my-engineering\outputs\WiFi-CSI-Recording-Studio\.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:88: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+C:\Users\abhis\Documents\Codex\2026-09-20\i-want-to-build-my-engineering\outputs\WiFi-CSI-Recording-Studio\.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:92: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+C:\Users\abhis\Documents\Codex\2026-09-20\i-want-to-build-my-engineering\outputs\WiFi-CSI-Recording-Studio\.venv\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+ok
+test_preview_excludes_guard_bins_and_live_rssi_is_visible (test_integration.ServiceIntegrationTests.test_preview_excludes_guard_bins_and_live_rssi_is_visible) ... ok
+test_replay_bounds_and_nonmonotonic_timestamps_rejected (test_integration.ServiceIntegrationTests.test_replay_bounds_and_nonmonotonic_timestamps_rejected) ... ok
+test_synthetic_replay_retains_origin_and_rssi_status (test_integration.ServiceIntegrationTests.test_synthetic_replay_retains_origin_and_rssi_status) ... ok
+test_export_shapes_lengths_labels_subjects_and_provenance (test_integration.StorageIntegrationTests.test_export_shapes_lengths_labels_subjects_and_provenance) ... ok
+test_failed_quality_cannot_be_kept (test_integration.StorageIntegrationTests.test_failed_quality_cannot_be_kept) ... ok
+test_keep_relabel_discard_manifest_and_stale_export_invalidation (test_integration.StorageIntegrationTests.test_keep_relabel_discard_manifest_and_stale_export_invalidation) ... ok
+test_missing_processed_and_unsafe_trial_paths_are_rejected (test_integration.StorageIntegrationTests.test_missing_processed_and_unsafe_trial_paths_are_rejected) ... ok
+test_legacy_active_tones_fft_order_and_pilots (test_processing.DecoderTests.test_legacy_active_tones_fft_order_and_pilots) ... ok
+test_legacy_preserves_samples_and_marks_rssi_absent (test_processing.DecoderTests.test_legacy_preserves_samples_and_marks_rssi_absent) ... ok
+test_modern_header_signed_complex_rssi_and_mac (test_processing.DecoderTests.test_modern_header_signed_complex_rssi_and_mac) ... ok
+test_rejects_wrong_chip_bandwidth_mac_channel_stream_and_length (test_processing.DecoderTests.test_rejects_wrong_chip_bandwidth_mac_channel_stream_and_length) ... ok
+test_amplitude_gain_does_not_change_fractional_features (test_processing.NumericalTests.test_amplitude_gain_does_not_change_fractional_features) ... ok
+test_constant_signal_stays_finite_and_dark (test_processing.NumericalTests.test_constant_signal_stays_finite_and_dark) ... ok
+test_exports_reopen_without_pickle_and_have_correct_size (test_processing.NumericalTests.test_exports_reopen_without_pickle_and_have_correct_size) ... ok
+test_filter_attenuates_out_of_band_signal (test_processing.NumericalTests.test_filter_attenuates_out_of_band_signal) ... ok
+test_fixed_db_scale_does_not_amplify_empty_demo_noise (test_processing.NumericalTests.test_fixed_db_scale_does_not_amplify_empty_demo_noise) ... ok
+test_hampel_removes_isolated_spike_without_changing_baseline (test_processing.NumericalTests.test_hampel_removes_isolated_spike_without_changing_baseline) ... ok
+test_invalid_duplicates_and_zero_csi_handling (test_processing.NumericalTests.test_invalid_duplicates_and_zero_csi_handling) ... ok
+test_long_capture_outage_is_rejected_not_interpolated (test_processing.NumericalTests.test_long_capture_outage_is_rejected_not_interpolated) ... ok
+test_pca_recovers_known_rank_two_subspace_and_variance (test_processing.NumericalTests.test_pca_recovers_known_rank_two_subspace_and_variance) ... ok
+test_resampling_shapes_and_finite_output (test_processing.NumericalTests.test_resampling_shapes_and_finite_output) ... ok
+test_severe_shortfall_fails_quality_and_edge_shortfall_is_counted (test_processing.NumericalTests.test_severe_shortfall_fails_quality_and_edge_shortfall_is_counted) ... ok
+test_short_trial_and_invalid_filter_config_are_rejected (test_processing.NumericalTests.test_short_trial_and_invalid_filter_config_are_rejected) ... ok
+test_streaming_demo_and_batch_agree_and_are_marked_synthetic (test_processing.NumericalTests.test_streaming_demo_and_batch_agree_and_are_marked_synthetic) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 6.378s
+
+OK

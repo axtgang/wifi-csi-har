@@ -1,0 +1,15 @@
+{
+  "_about": "Curation decisions applied by ml/build_dataset.py on top of the Studio export. Trial ids are matched by their 8-character suffix.",
+  "per_subject": {
+    "P01": {
+      "first_trial": "20260924T213805Z_64ff303e",
+      "exclude": ["6604f4a0"],
+      "_why": "Earlier P01 trials were on channel 6 / older builds; 6604f4a0 was a weak fall that matched sitting down."
+    }
+  },
+  "subject_corrections": {
+    "b2cf802f": {"from": "P01", "to": "P03", "why": "Recorded by P03; the Studio subject field still said P01."},
+    "0d4bef70": {"from": "P01", "to": "P03", "why": "Recorded by P03; the Studio subject field still said P01."},
+    "bcbbc100": {"from": "P01", "to": "P03", "why": "Recorded by P03; the Studio subject field still said P01."}
+  }
+}

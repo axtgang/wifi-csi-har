@@ -1,0 +1,10 @@
+{
+  "source_file": "C:\\Users\\abhis\\Documents\\Codex\\2026-09-20\\i-want-to-build-my-engineering\\outputs\\WiFi-CSI-Setup-Kit\\phone-11g-test.pcap",
+  "source_sha256": "0e76922faf8f5888aa4c2402679c5ae3e7c4d73a0aab93d98ebe8810e6810de8",
+  "provenance": "hardware_pilot_phone_80211g",
+  "synthetic": false,
+  "activity": "unlabelled",
+  "expected_duration_s": 20,
+  "radio_evidence": "Windows screenshot shows 802.11g on channel 13; individual CSI headers do not encode PHY rate.",
+  "limitation": "Variable traffic rate; passing current quality checks is not evidence of motion sensitivity, 30 Hz effective bandwidth, or classification performance."
+}

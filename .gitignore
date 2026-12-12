@@ -1,0 +1,22 @@
+.venv/
+.cache/
+__pycache__/
+*.pyc
+data/real/
+data/replay/
+*.log
+
+# --- added for the team repo ---
+# Python environments (rebuild from requirements*.txt)
+.venv-ml/
+# Scratch / caches / local tool settings
+work/
+.claude/
+# Raw pulls and exports from the Pi (large; the curated set is data/dataset/)
+data/from-pi*/
+data/export-*/
+data/P01_sorted/
+data/demo/
+# Large intermediates and model weights (rebuild with ml/cnn_pilot.py, or share as a release file)
+reports/**/*.npz
+*.pt

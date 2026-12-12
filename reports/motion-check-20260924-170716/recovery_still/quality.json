@@ -1,0 +1,37 @@
+{
+  "ok": false,
+  "packet_count": 2684,
+  "valid_unique_packets": 2684,
+  "invalid_rows": 0,
+  "duplicate_timestamps": 0,
+  "duration_s": 19.988452911376953,
+  "observed_rate_hz": 134.22749684008312,
+  "target_rate_hz": 100.0,
+  "max_gap_s": 0.061676025390625,
+  "expected_packets_estimate": 2000,
+  "estimated_shortfall_fraction": 0.0,
+  "packet_loss_note": "Rate-based shortfall estimate, not measured RF packet loss; no TX application counter is present in Nexmon CSI packets.",
+  "resampled_count": 1999,
+  "active_subcarriers": 52,
+  "active_tone_note": "Legacy 20 MHz OFDM -26..-1 and +1..26, including four pilots",
+  "hampel_replaced_values": 4051,
+  "hampel_replaced_fraction": 0.038971408781313735,
+  "pca_explained_variance_ratio": [
+    0.5445277111439274,
+    0.1834373267757977,
+    0.13546196846987554
+  ],
+  "pca_retained_variance": 0.8634270063896007,
+  "pca_mode": "per_trial_unsupervised_unwhitened",
+  "spectrogram_db_reference": "Sum of top-PC STFT powers divided by 52; 0 dB = 1 squared fractional-amplitude unit",
+  "spectrogram_db_limits": [
+    -60.0,
+    0.0
+  ],
+  "spectrogram_note": "One-sided amplitude-modulation power; not signed Doppler velocity or a prediction",
+  "filter_mode": "offline_zero_phase_sosfiltfilt_not_streaming",
+  "synthetic": false,
+  "warnings": [
+    "Observed rate exceeds the configured transmitter rate; verify sender/filter settings before keeping"
+  ]
+}
