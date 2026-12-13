@@ -37,14 +37,18 @@ With a direct Ethernet cable the Pi was at `169.254.220.142`. The laptop also ha
 
 ## 2. The dataset (`data/dataset/`)
 
-172 kept trials, one room (`room_a`), 9 s each (2 s still, 5 s activity, 2 s still).
+269 kept trials in two rooms, 9 s each (2 s still, 5 s activity, 2 s still):
+172 in `room_a` (P01–P04) and 97 in `room_b` (P01 31, P02 29, P03 37).
 
 | | Empty | Walking | Sitting down | Falling | Total |
 |---|---|---|---|---|---|
-| P01 | 10 | 13 | 10 | 11 | 44 |
-| P02 | 10 | 9 | 11 | 11 | 41 |
-| P03 | 10 | 16 | 11 | 11 | 48 |
+| P01 | 14 | 23 | 17 | 21 | 75 |
+| P02 | 10 | 18 | 19 | 23 | 70 |
+| P03 | 16 | 24 | 19 | 26 | 85 |
 | P04 | 9 | 10 | 10 | 10 | 39 |
+| **All** | 49 | 75 | 65 | 80 | **269** |
+
+The CNN pilot results in section 3 were measured on the earlier 172-trial `room_a` set; re-run `ml/cnn_pilot.py` to update them.
 
 ```
 data/dataset/
