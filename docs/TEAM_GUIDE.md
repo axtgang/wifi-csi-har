@@ -28,6 +28,26 @@ cd ~/projects/WiFi-CSI-Recording-Studio && sudo bash scripts/nexmon_setup.sh --m
 With a direct Ethernet cable the Pi was at `169.254.220.142`. The laptop also had
 `169.254.1.1/16` added on the Ethernet adapter, so SSH uses `-o BindAddress=169.254.1.1`.
 
+### Recording from a different laptop
+
+The Pi does all the capturing and stores the trials on its SD card; the laptop is only an SSH
+terminal and a browser. Any Windows laptop works and nothing needs reflashing:
+
+1. Connect the Ethernet cable to the Pi and power the ESP32 (any USB power source).
+2. In **PowerShell as Administrator**, give the wired adapter the address the Pi expects
+   (`Get-NetAdapter` shows the adapter name; "already exists" is fine):
+   ```powershell
+   New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 169.254.1.1 -PrefixLength 16
+   ping 169.254.220.142
+   ```
+3. `ssh -o BindAddress=169.254.1.1 pi@169.254.220.142` (type the password straight away; the
+   prompt times out after about 2 minutes), then paste the start command above.
+4. Open `http://169.254.220.142:8765`, check about 90–100 packets/s, and continue with the
+   next subject ID.
+
+If that laptop shares a phone hotspot, keep it on 5 GHz. Windows sometimes drops the extra
+address after a reboot or replug; repeat step 2 if the ping stops answering.
+
 ### Recording tips learnt the hard way
 
 - Set **Subject** before each person's first trial. The Studio can relabel activity but not subject.
