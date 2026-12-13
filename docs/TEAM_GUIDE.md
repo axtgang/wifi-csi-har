@@ -116,8 +116,25 @@ py -3.13 -m venv .venv-ml
 The trained model (`reports/cnn-pilot/cnn_pilot_resnet18.pt`, 43 MB) is not in Git. Re-create
 it with the command above, or share it as a release file.
 
+## 3b. CNN v2 (`ml/cnn_v2.py`, results in `reports/cnn-v2/`): current best
+
+The same ResNet-18 on the same images, trained from random weights at lr 1e-3 for 40 epochs.
+**85% on unseen people** (macro-F1 0.85): P01 73%, P02 88%, P03 86%, P04 87%; empty 100%,
+walking 96%, sitting down 76%, falling 67%. Walking is no longer mistaken for sitting down or
+falling; what remains is sitting down ↔ falling, which needs more and more decisive trials.
+
+The planned extras were tested and did not help on this data, so they are off by default
+(`--signals` adds the PCA signal branch, `--crop 5` crops to the activity, `--pretrained` uses
+ImageNet weights). See `reports/cnn-v2/ABLATION.md` for all six variants.
+
+```powershell
+.\.venv-ml\Scripts\python.exe ml\cnn_v2.py                  # about 25 min on a 4-core CPU
+.\.venv-ml\Scripts\python.exe ml\cnn_v2.py --save-model     # also trains a final model on everyone
+```
+
 ## 4. Next steps
 
 1. Record more people, and 20+ decisive falls and sit-downs per person.
 2. Re-record P02's empty room. Add a second room/layout if possible.
-3. Model: add the PCA motion signals (`signals`) as a second input; crop to the activity window; more seeds.
+3. Model: re-run `ml/cnn_v2.py` (and the ablation flags) after each recording round; try `--pretrained`
+   at lr 1e-3 if the ImageNet weights help; more seeds for steadier numbers.

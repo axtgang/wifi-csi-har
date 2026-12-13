@@ -1,22 +1,19 @@
-"""CNN v2: the pilot's spectrogram CNN plus the three planned improvements.
+"""CNN v2: ResNet-18 on the spectrogram, trained from scratch, plus optional extras.
 
-1. PCA signals: a small 1-D CNN reads the 3 PCA traces (and their magnitudes) next to the
-   ResNet-18 image branch; the two feature vectors are joined before the classifier.
-2. Activity crop: each trial is cut to the --crop seconds with the most motion energy
-   (found from the spectrogram, unsupervised, same rule for every class), so a short fall
-   is not diluted by seconds of standing still. Training jitters the crop by about ±0.5 s.
-3. Longer training: 40 epochs by default (the pilot used 20).
-
-Every part can be switched off, so the same script also reproduces the ablations:
-    --no-signals      image branch only
+The default is the best configuration of the ablation in reports/cnn-v2/ (85% on unseen
+people vs 71% for ml/cnn_pilot.py): image only, full 9 s window, random initial weights,
+learning rate 1e-3 for the whole network, 40 epochs. The optional extras did not help on the
+current 172 trials, but are kept so they can be re-tested on more data:
+    --signals         add a 1-D CNN branch on the 3 PCA traces (and their magnitudes)
+    --crop 5          cut each trial to the 5 s with the most motion energy (unsupervised),
+                      with ±0.5 s jitter while training
     --no-image        signal branch only (fast)
-    --crop 0          full 9 s window, no crop
-    --no-pretrained   ResNet-18 from random weights (used when ImageNet weights cannot download)
+    --pretrained      start from ImageNet weights, fine-tuned at 1e-4 (as in the pilot)
 
 Evaluation is leave-one-person-out, exactly as in ml/cnn_pilot.py.
 
 usage:  .venv-ml\\Scripts\\python.exe ml\\cnn_v2.py [--data data/dataset/dataset_all.npz]
-        [--out reports/cnn-v2] [--epochs 40] [--seeds 2] [--crop 5]
+        [--out reports/cnn-v2] [--epochs 40] [--seeds 2] [--signals] [--crop 5]
 """
 import argparse
 import json
@@ -35,15 +32,13 @@ ap.add_argument("--out", default="reports/cnn-v2")
 ap.add_argument("--epochs", type=int, default=40)
 ap.add_argument("--seeds", type=int, default=2)
 ap.add_argument("--batch", type=int, default=16)
-ap.add_argument("--crop", type=float, default=5.0, help="seconds kept around the activity; 0 = full window")
-ap.add_argument("--no-signals", action="store_true")
+ap.add_argument("--crop", type=float, default=0.0, help="seconds kept around the activity; 0 = full window")
+ap.add_argument("--signals", action="store_true")
 ap.add_argument("--no-image", action="store_true")
-ap.add_argument("--no-pretrained", action="store_true")
+ap.add_argument("--pretrained", action="store_true")
 ap.add_argument("--save-model", action="store_true", help="also train on everyone and save the model")
 args = ap.parse_args()
-if args.no_signals and args.no_image:
-    ap.error("--no-signals and --no-image together leave nothing to train on")
-USE_IMG, USE_SIG = not args.no_image, not args.no_signals
+USE_IMG, USE_SIG = not args.no_image, args.signals or args.no_image
 out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
 dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -75,7 +70,7 @@ score = F.conv1d(motion.unsqueeze(1), kernel).squeeze(1)              # N, W-cro
 start0 = score.argmax(1)                                              # best window start per trial
 print(f"{N} trials, classes {CLASSES}, people {PEOPLE}, device {dev}, "
       f"image={USE_IMG} signals={USE_SIG} crop={args.crop}s ({crop_cols} cols) "
-      f"pretrained={not args.no_pretrained}")
+      f"pretrained={args.pretrained}")
 
 MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
 STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
@@ -135,7 +130,7 @@ class Fusion(nn.Module):
         super().__init__()
         dim = 0
         if USE_IMG:
-            weights = None if args.no_pretrained else torchvision.models.ResNet18_Weights.IMAGENET1K_V1
+            weights = None if not args.pretrained else torchvision.models.ResNet18_Weights.IMAGENET1K_V1
             self.img = torchvision.models.resnet18(weights=weights)
             dim += self.img.fc.in_features
             self.img.fc = nn.Identity()
@@ -154,7 +149,7 @@ class Fusion(nn.Module):
 def train_eval(tr, te, seed, epochs=args.epochs):
     torch.manual_seed(seed); np.random.seed(seed)
     m = Fusion().to(dev)
-    img_lr = 1e-4 if not args.no_pretrained else 1e-3                  # fine-tune gently only if pretrained
+    img_lr = 1e-4 if args.pretrained else 1e-3  # fine-tune gently only if pretrained
     groups = [{"params": m.fc.parameters(), "lr": 1e-3}]
     if USE_IMG: groups.append({"params": m.img.parameters(), "lr": img_lr})
     if USE_SIG: groups.append({"params": m.sig.parameters(), "lr": 1e-3})
@@ -191,7 +186,7 @@ def macro_f1(c):
 
 t0 = time.time()
 config = {"image_branch": USE_IMG, "signal_branch": USE_SIG, "crop_s": args.crop,
-          "pretrained": not args.no_pretrained, "epochs": args.epochs, "seeds": args.seeds}
+          "pretrained": args.pretrained, "epochs": args.epochs, "seeds": args.seeds}
 results = {"classes": CLASSES, "people": PEOPLE, "n_trials": N, "config": config, "device": str(dev)}
 ally = y.numpy(); prob_sum = np.zeros((N, len(CLASSES))); folds = []; curves = {}
 for person in PEOPLE:
