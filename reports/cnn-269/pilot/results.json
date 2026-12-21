@@ -1,0 +1,114 @@
+{
+  "classes": [
+    "empty",
+    "walking",
+    "sitting_down",
+    "falling"
+  ],
+  "people": [
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "n_trials": 269,
+  "epochs": 20,
+  "seeds": 3,
+  "model": "ResNet-18, ImageNet-pretrained, all layers fine-tuned",
+  "input": "224x224 spectrogram (fixed -50..-20 dB), jet colour map",
+  "device": "cuda",
+  "leave_one_person_out": {
+    "folds": [
+      {
+        "test_person": "P01",
+        "n_test": 75,
+        "acc_per_seed": [
+          0.84,
+          0.773,
+          0.827
+        ],
+        "acc_mean": 0.813,
+        "acc_std": 0.029
+      },
+      {
+        "test_person": "P02",
+        "n_test": 70,
+        "acc_per_seed": [
+          0.771,
+          0.714,
+          0.686
+        ],
+        "acc_mean": 0.724,
+        "acc_std": 0.036
+      },
+      {
+        "test_person": "P03",
+        "n_test": 85,
+        "acc_per_seed": [
+          0.647,
+          0.871,
+          0.588
+        ],
+        "acc_mean": 0.702,
+        "acc_std": 0.122
+      },
+      {
+        "test_person": "P04",
+        "n_test": 39,
+        "acc_per_seed": [
+          0.769,
+          0.872,
+          0.821
+        ],
+        "acc_mean": 0.821,
+        "acc_std": 0.042
+      }
+    ],
+    "accuracy_single_model_mean": 0.756,
+    "accuracy_single_model_std": 0.037,
+    "accuracy_seed_ensemble": 0.803,
+    "macro_f1_seed_ensemble": 0.809,
+    "per_class_recall": {
+      "empty": 0.878,
+      "walking": 1.0,
+      "sitting_down": 0.646,
+      "falling": 0.7
+    },
+    "confusion_rows_true_cols_pred": [
+      [
+        43,
+        0,
+        0,
+        6
+      ],
+      [
+        0,
+        75,
+        0,
+        0
+      ],
+      [
+        0,
+        17,
+        42,
+        6
+      ],
+      [
+        0,
+        13,
+        11,
+        56
+      ]
+    ]
+  },
+  "random_split_reference": {
+    "accuracy": 0.71,
+    "macro_f1": 0.714,
+    "note": "Optimistic: the same people (and session) appear in train and test."
+  },
+  "minutes": 26.7,
+  "baselines": {
+    "majority_class": 0.297,
+    "chance": 0.25
+  }
+}

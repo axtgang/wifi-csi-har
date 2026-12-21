@@ -1,0 +1,109 @@
+{
+  "classes": [
+    "empty",
+    "walking",
+    "sitting_down",
+    "falling"
+  ],
+  "people": [
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "n_trials": 269,
+  "config": {
+    "image_branch": true,
+    "signal_branch": false,
+    "crop_s": 0.0,
+    "pretrained": false,
+    "epochs": 40,
+    "seeds": 3
+  },
+  "device": "cuda",
+  "leave_one_person_out": {
+    "folds": [
+      {
+        "test_person": "P01",
+        "n_test": 75,
+        "acc_per_seed": [
+          0.84,
+          0.867,
+          0.84
+        ],
+        "acc_mean": 0.849,
+        "acc_std": 0.013
+      },
+      {
+        "test_person": "P02",
+        "n_test": 70,
+        "acc_per_seed": [
+          0.914,
+          0.9,
+          0.843
+        ],
+        "acc_mean": 0.886,
+        "acc_std": 0.031
+      },
+      {
+        "test_person": "P03",
+        "n_test": 85,
+        "acc_per_seed": [
+          0.906,
+          0.894,
+          0.929
+        ],
+        "acc_mean": 0.91,
+        "acc_std": 0.015
+      },
+      {
+        "test_person": "P04",
+        "n_test": 39,
+        "acc_per_seed": [
+          0.846,
+          0.821,
+          0.846
+        ],
+        "acc_mean": 0.838,
+        "acc_std": 0.012
+      }
+    ],
+    "accuracy_single_model_mean": 0.876,
+    "accuracy_single_model_std": 0.005,
+    "accuracy_seed_ensemble": 0.885,
+    "macro_f1_seed_ensemble": 0.892,
+    "per_class_recall": {
+      "empty": 1.0,
+      "walking": 0.987,
+      "sitting_down": 0.769,
+      "falling": 0.812
+    },
+    "confusion_rows_true_cols_pred": [
+      [
+        49,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        74,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        50,
+        15
+      ],
+      [
+        0,
+        1,
+        14,
+        65
+      ]
+    ]
+  },
+  "minutes": 9.0
+}
