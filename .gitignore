@@ -9,10 +9,12 @@ data/replay/
 # --- added for the team repo ---
 # Python environments (rebuild from requirements*.txt)
 .venv-ml/
+.venv-gpu/
 # Scratch / caches / local tool settings
 work/
 .claude/
 # Raw pulls and exports from the Pi (large; the curated set is data/dataset/)
+data/archive/
 data/from-pi*/
 data/export-*/
 data/P01_sorted/

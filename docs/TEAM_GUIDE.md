@@ -3,6 +3,23 @@
 This is the state of the project after the first multi-person collection (24 Sep 2026).
 Read this first if you are joining the project from the repository.
 
+## Where things are
+
+| Folder | What is in it |
+|---|---|
+| `app.py`, `csi_studio/`, `web/` | Recording Studio and the cleaning pipeline |
+| `firmware/`, `scripts/` | ESP32 transmitter code, Pi setup and helper scripts |
+| `data/dataset/` | The final dataset, sorted by person and activity |
+| `data/archive/` | Raw Pi recordings and older exports (not in Git) |
+| `ml/train_cnn.py`, `ml/predict_cnn.py` | Train the CNN, and show its predictions |
+| `ml/` (other files) | Dataset building and other experiments |
+| `presentation/` | Review slides, study notes and figures |
+| `reports/class-demo/` | Trained model and result used for the class demo |
+| `reports/cnn-269/` | Accuracy tests on all 269 trials |
+| `reports/cnn-pilot/`, `reports/gait-id/`, `reports/room-b-review/` | First CNN, walking-pattern test, new-room check |
+| `reports/pilots/` | Early hardware and signal checks from 24 Sep 2026 |
+| `docs/`, `tests/` | Guides and automated tests |
+
 ## 1. Hardware setup that works
 
 | Part | Setting |

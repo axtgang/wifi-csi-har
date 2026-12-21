@@ -1,0 +1,58 @@
+{
+  "room_a/empty": {
+    "n": 39,
+    "motion_ratio": 0.96,
+    "brightness": 0.11,
+    "flagged": 0,
+    "most_similar_same_activity": 1.0
+  },
+  "room_a/walking": {
+    "n": 48,
+    "motion_ratio": 2.26,
+    "brightness": 12.6,
+    "flagged": 3,
+    "most_similar_same_activity": 0.94
+  },
+  "room_a/sitting_down": {
+    "n": 42,
+    "motion_ratio": 1.85,
+    "brightness": 5.25,
+    "flagged": 5,
+    "most_similar_same_activity": 0.83
+  },
+  "room_a/falling": {
+    "n": 43,
+    "motion_ratio": 1.64,
+    "brightness": 6.93,
+    "flagged": 12,
+    "most_similar_same_activity": 0.6
+  },
+  "room_b/empty": {
+    "n": 10,
+    "motion_ratio": 0.96,
+    "brightness": 0.03,
+    "flagged": 0,
+    "most_similar_same_activity": 0.9
+  },
+  "room_b/walking": {
+    "n": 27,
+    "motion_ratio": 1.8,
+    "brightness": 16.52,
+    "flagged": 6,
+    "most_similar_same_activity": 0.96
+  },
+  "room_b/sitting_down": {
+    "n": 23,
+    "motion_ratio": 2.49,
+    "brightness": 6.12,
+    "flagged": 0,
+    "most_similar_same_activity": 0.87
+  },
+  "room_b/falling": {
+    "n": 37,
+    "motion_ratio": 2.66,
+    "brightness": 8.78,
+    "flagged": 0,
+    "most_similar_same_activity": 0.81
+  }
+}

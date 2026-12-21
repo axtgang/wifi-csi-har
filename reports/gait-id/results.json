@@ -1,0 +1,509 @@
+{
+  "people": [
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "walking_per_person_room": {
+    "P01/room_a": 13,
+    "P01/room_b": 10,
+    "P02/room_a": 9,
+    "P02/room_b": 9,
+    "P03/room_a": 16,
+    "P03/room_b": 8,
+    "P04/room_a": 10,
+    "P04/room_b": 0
+  },
+  "results": {
+    "walking, mixed, ridge": {
+      "correct": 45,
+      "n": 75,
+      "accuracy": 0.6,
+      "balanced": 0.636,
+      "always_most_common": 0.32,
+      "confusion": [
+        [
+          11,
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          9,
+          1,
+          4
+        ],
+        [
+          5,
+          2,
+          16,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          9
+        ]
+      ]
+    },
+    "walking, blocks, ridge": {
+      "correct": 48,
+      "n": 75,
+      "accuracy": 0.64,
+      "balanced": 0.696,
+      "always_most_common": 0.32,
+      "confusion": [
+        [
+          11,
+          7,
+          2,
+          3
+        ],
+        [
+          3,
+          13,
+          0,
+          2
+        ],
+        [
+          5,
+          3,
+          14,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    "walking, blocks, CNN": {
+      "correct": 55,
+      "n": 75,
+      "accuracy": 0.733,
+      "balanced": 0.703,
+      "always_most_common": 0.32,
+      "confusion": [
+        [
+          18,
+          3,
+          1,
+          1
+        ],
+        [
+          3,
+          10,
+          0,
+          5
+        ],
+        [
+          2,
+          1,
+          21,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          6
+        ]
+      ]
+    },
+    "walking, mixed, CNN": {
+      "correct": 57,
+      "n": 75,
+      "accuracy": 0.76,
+      "balanced": 0.749,
+      "always_most_common": 0.32,
+      "confusion": [
+        [
+          17,
+          5,
+          0,
+          1
+        ],
+        [
+          3,
+          13,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          20,
+          2
+        ],
+        [
+          1,
+          2,
+          0,
+          7
+        ]
+      ]
+    },
+    "walking, room_a -> room_b, ridge": {
+      "correct": 8,
+      "n": 27,
+      "accuracy": 0.296,
+      "balanced": 0.287,
+      "always_most_common": 0.37,
+      "confusion": [
+        [
+          5,
+          1,
+          4
+        ],
+        [
+          5,
+          1,
+          3
+        ],
+        [
+          6,
+          0,
+          2
+        ]
+      ]
+    },
+    "walking, room_a -> room_b, CNN": {
+      "correct": 15,
+      "n": 27,
+      "accuracy": 0.556,
+      "balanced": 0.563,
+      "always_most_common": 0.37,
+      "confusion": [
+        [
+          3,
+          4,
+          3
+        ],
+        [
+          1,
+          8,
+          0
+        ],
+        [
+          0,
+          4,
+          4
+        ]
+      ]
+    },
+    "walking, room_b -> room_a, ridge": {
+      "correct": 16,
+      "n": 38,
+      "accuracy": 0.421,
+      "balanced": 0.392,
+      "always_most_common": 0.421,
+      "confusion": [
+        [
+          2,
+          6,
+          5
+        ],
+        [
+          4,
+          3,
+          2
+        ],
+        [
+          5,
+          0,
+          11
+        ]
+      ]
+    },
+    "walking, room_b -> room_a, CNN": {
+      "correct": 24,
+      "n": 38,
+      "accuracy": 0.632,
+      "balanced": 0.608,
+      "always_most_common": 0.421,
+      "confusion": [
+        [
+          9,
+          4,
+          0
+        ],
+        [
+          5,
+          4,
+          0
+        ],
+        [
+          4,
+          1,
+          11
+        ]
+      ]
+    },
+    "walking, room_a only, blocks, ridge": {
+      "correct": 41,
+      "n": 48,
+      "accuracy": 0.854,
+      "balanced": 0.844,
+      "always_most_common": 0.333,
+      "confusion": [
+        [
+          12,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          14,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          8
+        ]
+      ]
+    },
+    "CONTROL empty, room_a only, blocks, ridge": {
+      "correct": 15,
+      "n": 39,
+      "accuracy": 0.385,
+      "balanced": 0.378,
+      "always_most_common": 0.256,
+      "confusion": [
+        [
+          4,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          8,
+          0,
+          2
+        ],
+        [
+          5,
+          1,
+          2,
+          2
+        ],
+        [
+          4,
+          2,
+          2,
+          1
+        ]
+      ]
+    },
+    "CONTROL still start, room_a, blocks, ridge": {
+      "correct": 31,
+      "n": 48,
+      "accuracy": 0.646,
+      "balanced": 0.627,
+      "always_most_common": 0.333,
+      "confusion": [
+        [
+          7,
+          1,
+          1,
+          4
+        ],
+        [
+          1,
+          5,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          13,
+          2
+        ],
+        [
+          1,
+          3,
+          0,
+          6
+        ]
+      ]
+    },
+    "CONTROL empty, all, blocks, ridge": {
+      "correct": 27,
+      "n": 49,
+      "accuracy": 0.551,
+      "balanced": 0.559,
+      "always_most_common": 0.327,
+      "confusion": [
+        [
+          6,
+          1,
+          4,
+          3
+        ],
+        [
+          0,
+          8,
+          0,
+          2
+        ],
+        [
+          4,
+          1,
+          9,
+          2
+        ],
+        [
+          3,
+          1,
+          1,
+          4
+        ]
+      ]
+    },
+    "CONTROL still start, blocks, CNN": {
+      "correct": 36,
+      "n": 75,
+      "accuracy": 0.48,
+      "balanced": 0.439,
+      "always_most_common": 0.32,
+      "confusion": [
+        [
+          7,
+          10,
+          2,
+          4
+        ],
+        [
+          3,
+          9,
+          0,
+          6
+        ],
+        [
+          0,
+          5,
+          18,
+          1
+        ],
+        [
+          2,
+          5,
+          1,
+          2
+        ]
+      ]
+    },
+    "CONTROL still start, room_a -> room_b, CNN": {
+      "correct": 9,
+      "n": 27,
+      "accuracy": 0.333,
+      "balanced": 0.32,
+      "always_most_common": 0.37,
+      "confusion": [
+        [
+          6,
+          3,
+          1
+        ],
+        [
+          8,
+          1,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ]
+      ]
+    },
+    "CONTROL still start, room_a -> room_b, ridge": {
+      "correct": 6,
+      "n": 27,
+      "accuracy": 0.222,
+      "balanced": 0.222,
+      "always_most_common": 0.37,
+      "confusion": [
+        [
+          0,
+          9,
+          1
+        ],
+        [
+          3,
+          6,
+          0
+        ],
+        [
+          2,
+          6,
+          0
+        ]
+      ]
+    },
+    "CONTROL still start, room_b -> room_a, CNN": {
+      "correct": 12,
+      "n": 38,
+      "accuracy": 0.316,
+      "balanced": 0.341,
+      "always_most_common": 0.421,
+      "confusion": [
+        [
+          2,
+          9,
+          2
+        ],
+        [
+          0,
+          5,
+          4
+        ],
+        [
+          10,
+          1,
+          5
+        ]
+      ]
+    },
+    "CONTROL still start, room_b -> room_a, ridge": {
+      "correct": 12,
+      "n": 38,
+      "accuracy": 0.316,
+      "balanced": 0.308,
+      "always_most_common": 0.421,
+      "confusion": [
+        [
+          12,
+          0,
+          1
+        ],
+        [
+          8,
+          0,
+          1
+        ],
+        [
+          16,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}
